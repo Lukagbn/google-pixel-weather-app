@@ -8,28 +8,36 @@ import type {
   DayForecast,
 } from "./lib/interfaces";
 import { weatherCodeMap } from "./lib/weatherCodes";
+import WeatherStatus from "./components/WeatherStatus/WeatherStatus";
+import WeeklyForecast from "./components/WeeklyForecast/WeeklyForecast";
 
 function App() {
-  const [searchLocation, setSearchLocation] = useState<string>("Georgia");
+  const [inputValue, setInputValue] = useState<string>("Tbilisi");
+  const [searchLocation, setSearchLocation] = useState<string>("Tbilisi");
   const [geoData, setGeoData] = useState<GeoData>();
   const [weatherRes, setWeatherRes] = useState<Result>();
   const [weatherData, setWeatherData] = useState<WeatherData>();
   const getWeatherByName = async () => {
     try {
       const geoRes = await fetch(
-        `https://geocoding-api.open-meteo.com/v1/search?name=${searchLocation}&count=1`,
+        `https://geocoding-api.open-meteo.com/v1/search?name=${searchLocation}&count=100`,
       );
       const geoData: GeoData = await geoRes.json();
       setGeoData(geoData);
 
+      if (!geoData.results || geoData.results.length === 0) {
+        setWeatherRes(undefined);
+        setWeatherData(undefined);
+        return;
+      }
+
       const firstResult: Result = geoData.results[0];
       setWeatherRes(firstResult);
-
       const weatherRes = await fetch(
         `https://api.open-meteo.com/v1/forecast?latitude=${firstResult.latitude}&longitude=${firstResult.longitude}` +
           `&current_weather=true` +
           `&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_sum` +
-          `&forecast_days=7&timezone=auto`,
+          `&forecast_days=10&timezone=auto`,
       );
       const weatherData: WeatherData = await weatherRes.json();
       setWeatherData(weatherData);
@@ -51,51 +59,67 @@ function App() {
     getWeatherByName();
   }, [searchLocation]);
 
-  if (!geoData || !weatherRes || !weatherData?.current_weather) {
+  useEffect(() => {
+    if (!inputValue.trim() || inputValue.length <= 1) return;
+
+    const timeoutId = setTimeout(() => {
+      setSearchLocation(inputValue);
+    }, 400);
+
+    return () => clearTimeout(timeoutId);
+  }, [inputValue]);
+
+  if (!geoData) {
     return <div>loading...</div>;
   }
 
-  const getWeatherCondition = (index: number) => {
+  if (!geoData.results || geoData.results.length === 0) {
+    return <div>No results found for "{searchLocation}"</div>;
+  }
+
+  if (!weatherRes || !weatherData?.current_weather) {
+    return <div>loading weather...</div>;
+  }
+
+  const getWeatherCondition = (index: number): string => {
     return weatherCodeMap[index].name;
   };
-  const getWeatherSvg = (index: number) => {
-    return weatherCodeMap[index].svg;
+  const getWeatherSvgByTime = (index: number): string => {
+    return weatherData.current_weather?.is_day
+      ? weatherCodeMap[index].dayIcon
+      : weatherCodeMap[index].nightIcon;
   };
-  const dailyForecast = getDailyForecast(weatherData.daily);
+  const getWeatherSvg = (index: number): string => {
+    return weatherCodeMap[index].dayIcon;
+  };
+
+  const dailyForecast = getDailyForecast(weatherData.daily!);
+
   return (
     <main>
-      <input
-        type="text"
-        onChange={(e) => {
-          setSearchLocation(e.target.value);
-        }}
-      />
-      <section className="weatherStatus">
-        <h2>{weatherRes.name}</h2>
-        <h3>{weatherData.current_weather.temperature}</h3>
-        <img
-          src={getWeatherSvg(weatherData.current_weather.weathercode)}
-          alt="svg"
-        />
-        <p>{getWeatherCondition(weatherData.current_weather.weathercode)}</p>
-        <div className="tempChange">
-          <p>{weatherData.daily.temperature_2m_min[0]}</p>
-          <p>{weatherData.daily.temperature_2m_max[0]}</p>
-        </div>
-      </section>
-      <section className="weeklyForecast">
-        {dailyForecast.map((forecast, index) => {
+      <input type="text" onChange={(e) => setInputValue(e.target.value)} />
+      <div>
+        {geoData.results.map((card, index) => {
           return (
-            <div className="daily" key={index}>
-              <div style={{ display: "flex", gap: "10px" }}>
-                <p>{forecast.min}</p>
-                <p>{forecast.max}</p>
-                <p>{getWeatherCondition(forecast.weathercode)}</p>
-              </div>
+            <div onClick={() => setInputValue(card.name)} key={index}>
+              {card.name} {card.country}
             </div>
           );
         })}
-      </section>
+      </div>
+      <WeatherStatus
+        weatherData={weatherData}
+        country={weatherRes.name}
+        getWeatherCondition={getWeatherCondition}
+        getWeatherSvg={getWeatherSvgByTime}
+      />
+      <WeeklyForecast
+        dailyForecast={dailyForecast}
+        getWeatherSvg={getWeatherSvg}
+      />
+      <p>{dailyForecast[0].precipitation}</p>
+      <p>{weatherData.current_weather.windspeed}</p>
+      <p>{weatherData.current_weather.winddirection}</p>
     </main>
   );
 }

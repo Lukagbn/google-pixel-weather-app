@@ -26,16 +26,16 @@ interface DayForecast {
 }
 
 interface WeatherData {
-  current_weather: CurrentWeather;
-  current_weather_units: string;
-  daily: Daily;
-  elevation: number;
-  generationtime_ms: number;
-  latitude: number;
-  longitude: number;
-  timezone: string;
-  timezone_abbreviation: string;
-  utc_offset_seconds: number;
+  current_weather?: CurrentWeather;
+  current_weather_units?: string;
+  daily?: Daily;
+  elevation?: number;
+  generationtime_ms?: number;
+  latitude?: number;
+  longitude?: number;
+  timezone?: string;
+  timezone_abbreviation?: string;
+  utc_offset_seconds?: number;
 }
 
 interface CurrentWeather {
