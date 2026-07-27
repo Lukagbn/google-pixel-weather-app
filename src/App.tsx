@@ -10,6 +10,7 @@ import type {
 import { weatherCodeMap } from "./lib/weatherCodes";
 import WeatherStatus from "./components/WeatherStatus/WeatherStatus";
 import WeeklyForecast from "./components/WeeklyForecast/WeeklyForecast";
+import WindSpeed from "./components/WindSpeed/WindSpeed";
 
 function App() {
   const [inputValue, setInputValue] = useState<string>("Tbilisi");
@@ -97,7 +98,7 @@ function App() {
 
   return (
     <main>
-      <input type="text" onChange={(e) => setInputValue(e.target.value)} />
+      {/* <input type="text" onChange={(e) => setInputValue(e.target.value)} />
       <div>
         {geoData.results.map((card, index) => {
           return (
@@ -106,7 +107,7 @@ function App() {
             </div>
           );
         })}
-      </div>
+      </div> */}
       <WeatherStatus
         weatherData={weatherData}
         country={weatherRes.name}
@@ -117,9 +118,11 @@ function App() {
         dailyForecast={dailyForecast}
         getWeatherSvg={getWeatherSvg}
       />
+      <WindSpeed
+        windSpeed={weatherData.current_weather.windspeed}
+        windDirection={weatherData.current_weather.winddirection}
+      />
       <p>{dailyForecast[0].precipitation}</p>
-      <p>{weatherData.current_weather.windspeed}</p>
-      <p>{weatherData.current_weather.winddirection}</p>
     </main>
   );
 }
