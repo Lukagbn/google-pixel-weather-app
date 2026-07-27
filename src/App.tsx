@@ -14,6 +14,7 @@ import WeatherStatus from "./components/WeatherStatus/WeatherStatus";
 import WeeklyForecast from "./components/WeeklyForecast/WeeklyForecast";
 import WindSpeed from "./components/WindSpeed/WindSpeed";
 import Precipitation from "./components/Precipitation/Precipitation";
+import HourlyForecast from "./components/HourlyForecast/HourlyForecast";
 
 function App() {
   const [inputValue, setInputValue] = useState<string>("Tbilisi");
@@ -121,6 +122,7 @@ function App() {
 
   const dailyForecast = getDailyForecast(weatherData.daily!);
   const hourlyForecast = getHourlyForecast(weatherData.hourly!);
+  const next24Hours = getNext24Hours(hourlyForecast);
 
   return (
     <main>
@@ -134,11 +136,16 @@ function App() {
           );
         })}
       </div> */}
+
       <WeatherStatus
         weatherData={weatherData}
         country={weatherRes.name}
         getWeatherCondition={getWeatherCondition}
         getWeatherSvg={getWeatherSvgByTime}
+      />
+      <HourlyForecast
+        hourlyForecast={next24Hours}
+        getWeatherSvg={getWeatherSvg}
       />
       <WeeklyForecast
         dailyForecast={dailyForecast}
@@ -150,6 +157,7 @@ function App() {
           justifyContent: "space-between",
           marginInline: "10px",
           marginTop: "15px",
+          marginBottom: "40px",
         }}
       >
         <WindSpeed

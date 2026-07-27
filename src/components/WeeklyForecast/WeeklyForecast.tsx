@@ -13,14 +13,16 @@ function WeeklyForecast({ dailyForecast, getWeatherSvg }: Forecast) {
     <section className="weeklyForecast">
       <div className="title">
         <img src="/assets/calendar.svg" alt="calendar" />
-        <h3>10-Day forecast</h3>
+        <h3>7-Day forecast</h3>
       </div>
       <div className="weeklyForecastContainer">
         {dailyForecast.map((forecast, index) => {
           return (
             <div className="daily" key={index}>
-              <p>{forecast.max.toFixed(0)}°</p>
-              <p>{forecast.min.toFixed(0)}°</p>
+              <p style={{ fontWeight: "600" }}>{forecast.max.toFixed(0)}°</p>
+              <p style={{ fontWeight: "600", color: "#96643e" }}>
+                {forecast.min.toFixed(0)}°
+              </p>
               <img
                 src={getWeatherSvg(forecast.weathercode)}
                 alt="weather image"
@@ -31,7 +33,9 @@ function WeeklyForecast({ dailyForecast, getWeatherSvg }: Forecast) {
                   ? "Today"
                   : moment(forecast.date).format("ddd")}
               </p>
-              <p>{moment(forecast.date).format("MM/DD")}</p>
+              <p style={{ fontWeight: "600", color: "#96643e" }}>
+                {moment(forecast.date).format("MM/DD")}
+              </p>
             </div>
           );
         })}
