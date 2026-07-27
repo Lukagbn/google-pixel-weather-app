@@ -58,7 +58,7 @@ function WindSpeed({ windSpeed, windDirection }: WindProps) {
         style={{ rotate: `${windDirection + 135}deg` }}
       >
         <path
-          fill="#894C5D"
+          fill="#4E3624"
           fillRule="evenodd"
           d="M16 16v14h1.556L30 2 2 14.444V16z"
         />

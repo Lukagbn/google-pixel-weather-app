@@ -11,7 +11,10 @@ interface Forecast {
 function WeeklyForecast({ dailyForecast, getWeatherSvg }: Forecast) {
   return (
     <section className="weeklyForecast">
-      <h3>10-Day forecast</h3>
+      <div className="title">
+        <img src="/assets/calendar.svg" alt="calendar" />
+        <h3>10-Day forecast</h3>
+      </div>
       <div className="weeklyForecastContainer">
         {dailyForecast.map((forecast, index) => {
           return (
@@ -28,6 +31,7 @@ function WeeklyForecast({ dailyForecast, getWeatherSvg }: Forecast) {
                   ? "Today"
                   : moment(forecast.date).format("ddd")}
               </p>
+              <p>{moment(forecast.date).format("MM/DD")}</p>
             </div>
           );
         })}

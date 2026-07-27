@@ -17,6 +17,14 @@ interface Daily {
   weathercode: number[];
 }
 
+interface Hourly {
+  time: string[];
+  temperature_2m: number[];
+  weathercode: number[];
+  precipitation_probability: number[];
+  windspeed_10m: number[];
+}
+
 interface DayForecast {
   date: string;
   min: number;
@@ -25,9 +33,18 @@ interface DayForecast {
   weathercode: number;
 }
 
+interface HourForecast {
+  time: string;
+  temperature: number;
+  weathercode: number;
+  precipitationProbability: number;
+  windspeed: number;
+}
+
 interface WeatherData {
   current_weather?: CurrentWeather;
   current_weather_units?: string;
+  hourly?: Hourly;
   daily?: Daily;
   elevation?: number;
   generationtime_ms?: number;
@@ -55,4 +72,6 @@ export type {
   DayForecast,
   WeatherData,
   CurrentWeather,
+  Hourly,
+  HourForecast,
 };

@@ -6,11 +6,14 @@ import type {
   WeatherData,
   Daily,
   DayForecast,
+  Hourly,
+  HourForecast,
 } from "./lib/interfaces";
 import { weatherCodeMap } from "./lib/weatherCodes";
 import WeatherStatus from "./components/WeatherStatus/WeatherStatus";
 import WeeklyForecast from "./components/WeeklyForecast/WeeklyForecast";
 import WindSpeed from "./components/WindSpeed/WindSpeed";
+import Precipitation from "./components/Precipitation/Precipitation";
 
 function App() {
   const [inputValue, setInputValue] = useState<string>("Tbilisi");
@@ -37,8 +40,10 @@ function App() {
       const weatherRes = await fetch(
         `https://api.open-meteo.com/v1/forecast?latitude=${firstResult.latitude}&longitude=${firstResult.longitude}` +
           `&current_weather=true` +
+          `&hourly=temperature_2m,weathercode,precipitation_probability,windspeed_10m` +
           `&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_sum` +
-          `&forecast_days=10&timezone=auto`,
+          `&forecast_days=7` +
+          `&timezone=auto`,
       );
       const weatherData: WeatherData = await weatherRes.json();
       setWeatherData(weatherData);
@@ -54,6 +59,26 @@ function App() {
       precipitation: daily.precipitation_sum[index],
       weathercode: daily.weathercode[index],
     }));
+  };
+
+  const getHourlyForecast = (hourly: Hourly): HourForecast[] => {
+    return hourly.time.map((time, index) => ({
+      time,
+      temperature: hourly.temperature_2m[index],
+      weathercode: hourly.weathercode[index],
+      precipitationProbability: hourly.precipitation_probability[index],
+      windspeed: hourly.windspeed_10m[index],
+    }));
+  };
+
+  const getNext24Hours = (hourlyForecast: HourForecast[]): HourForecast[] => {
+    const now = Date.now();
+    const in24Hours = now + 24 * 60 * 60 * 1000;
+
+    return hourlyForecast.filter((hour) => {
+      const hourTime = new Date(hour.time).getTime();
+      return hourTime >= now && hourTime <= in24Hours;
+    });
   };
 
   useEffect(() => {
@@ -95,6 +120,7 @@ function App() {
   };
 
   const dailyForecast = getDailyForecast(weatherData.daily!);
+  const hourlyForecast = getHourlyForecast(weatherData.hourly!);
 
   return (
     <main>
@@ -118,11 +144,20 @@ function App() {
         dailyForecast={dailyForecast}
         getWeatherSvg={getWeatherSvg}
       />
-      <WindSpeed
-        windSpeed={weatherData.current_weather.windspeed}
-        windDirection={weatherData.current_weather.winddirection}
-      />
-      <p>{dailyForecast[0].precipitation}</p>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          marginInline: "10px",
+          marginTop: "15px",
+        }}
+      >
+        <WindSpeed
+          windSpeed={weatherData.current_weather.windspeed}
+          windDirection={weatherData.current_weather.winddirection}
+        />
+        <Precipitation precipitation={dailyForecast[0].precipitation} />
+      </div>
     </main>
   );
 }

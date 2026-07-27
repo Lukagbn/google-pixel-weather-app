@@ -1,12 +1,16 @@
 .weeklyForecast
     margin-top: 40px
-    background: #0A0A0A
+    background: #000000
     margin-inline: 10px
     border-radius: 20px
     padding: 15px
-    h3
+    .title
+        display: flex
+        align-items: center
         margin-bottom: 15px
-        text-transform: capitalize 
+        gap: 10px
+        h3
+            text-transform: capitalize 
     .weeklyForecastContainer
         display: flex
         overflow-x: auto
@@ -15,9 +19,9 @@
             display: flex
             align-items: center
             flex-direction: column
-            background: #1E1F25
-            padding-block: 15px
-            padding-inline: 10px
+            border: 1px solid #291E18
+            padding-block: 16px
+            padding-inline: 8px
             border-radius: 25px
             gap: 3px
             p

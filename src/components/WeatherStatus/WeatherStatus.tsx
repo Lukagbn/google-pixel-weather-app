@@ -37,8 +37,8 @@ function WeatherStatus({
         {weatherData.current_weather?.temperature?.toFixed(0)}°
       </h2>
       <div className="tempChange">
-        <p>high {weatherData.daily?.temperature_2m_min[0]?.toFixed(0)}°</p>
-        <p>low {weatherData.daily?.temperature_2m_max[0].toFixed(0)}°</p>
+        <p>high {weatherData.daily?.temperature_2m_max[0].toFixed(0)}°</p>
+        <p>low {weatherData.daily?.temperature_2m_min[0]?.toFixed(0)}°</p>
       </div>
     </section>
   );
