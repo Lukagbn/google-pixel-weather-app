@@ -1,4 +1,3 @@
-import React from "react";
 import "./HourlyForecast.sass";
 import type { HourForecast } from "../../lib/interfaces";
 import moment from "moment";

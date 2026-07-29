@@ -1,4 +1,3 @@
-import React from "react";
 import "./Precipitation.sass";
 
 interface Precipitation {

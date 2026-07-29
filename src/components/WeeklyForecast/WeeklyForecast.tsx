@@ -1,4 +1,3 @@
-import React from "react";
 import "./WeeklyForecast.sass";
 import type { DayForecast } from "../../lib/interfaces";
 import moment from "moment";

@@ -33,5 +33,7 @@ ol {
   flex-direction: column;
 }
 main {
+  display: flex;
+  flex-direction: column;
   flex: 1;
 }

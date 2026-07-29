@@ -1,4 +1,3 @@
-import React from "react";
 import type { WeatherData } from "../../lib/interfaces";
 import "./WeatherStatus.sass";
 

@@ -1,4 +1,3 @@
-import React from "react";
 import "./WindSpeed.sass";
 
 interface WindProps {
@@ -55,7 +54,10 @@ function WindSpeed({ windSpeed, windDirection }: WindProps) {
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 32 32"
         className="direction"
-        style={{ rotate: `${windDirection + 135}deg` }}
+        style={{
+          rotate: `${windDirection + 135}deg`,
+          transition: ".4s ease-in-out",
+        }}
       >
         <path
           fill="#4E3624"

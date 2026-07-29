@@ -17,18 +17,18 @@ import Precipitation from "./components/Precipitation/Precipitation";
 import HourlyForecast from "./components/HourlyForecast/HourlyForecast";
 
 function App() {
-  const [inputValue, setInputValue] = useState<string>("Tbilisi");
+  const [inputValue, setInputValue] = useState<string>("");
   const [searchLocation, setSearchLocation] = useState<string>("Tbilisi");
   const [geoData, setGeoData] = useState<GeoData>();
   const [weatherRes, setWeatherRes] = useState<Result>();
   const [weatherData, setWeatherData] = useState<WeatherData>();
-  const getWeatherByName = async () => {
+  const [visible, setVisible] = useState<boolean>(false);
+  const getWeatherByName = async (location: string) => {
     try {
       const geoRes = await fetch(
-        `https://geocoding-api.open-meteo.com/v1/search?name=${searchLocation}&count=100`,
+        `https://geocoding-api.open-meteo.com/v1/search?name=${location}&count=1`,
       );
       const geoData: GeoData = await geoRes.json();
-      setGeoData(geoData);
 
       if (!geoData.results || geoData.results.length === 0) {
         setWeatherRes(undefined);
@@ -38,16 +38,27 @@ function App() {
 
       const firstResult: Result = geoData.results[0];
       setWeatherRes(firstResult);
+
       const weatherRes = await fetch(
         `https://api.open-meteo.com/v1/forecast?latitude=${firstResult.latitude}&longitude=${firstResult.longitude}` +
           `&current_weather=true` +
           `&hourly=temperature_2m,weathercode,precipitation_probability,windspeed_10m` +
           `&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_sum` +
-          `&forecast_days=7` +
-          `&timezone=auto`,
+          `&forecast_days=7&timezone=auto`,
       );
       const weatherData: WeatherData = await weatherRes.json();
       setWeatherData(weatherData);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  const getSuggestions = async (query: string) => {
+    try {
+      const geoRes = await fetch(
+        `https://geocoding-api.open-meteo.com/v1/search?name=${query}&count=100`,
+      );
+      const geoData: GeoData = await geoRes.json();
+      setGeoData(geoData);
     } catch (error) {
       console.error(error);
     }
@@ -83,26 +94,28 @@ function App() {
   };
 
   useEffect(() => {
-    getWeatherByName();
+    getWeatherByName(searchLocation);
   }, [searchLocation]);
 
   useEffect(() => {
-    if (!inputValue.trim() || inputValue.length <= 1) return;
+    document.body.style.overflow = visible ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [visible]);
+
+  useEffect(() => {
+    if (!inputValue.trim() || inputValue.length <= 1) {
+      setGeoData(undefined);
+      return;
+    }
 
     const timeoutId = setTimeout(() => {
-      setSearchLocation(inputValue);
+      getSuggestions(inputValue);
     }, 400);
 
     return () => clearTimeout(timeoutId);
   }, [inputValue]);
-
-  if (!geoData) {
-    return <div>loading...</div>;
-  }
-
-  if (!geoData.results || geoData.results.length === 0) {
-    return <div>No results found for "{searchLocation}"</div>;
-  }
 
   if (!weatherRes || !weatherData?.current_weather) {
     return <div>loading weather...</div>;
@@ -126,17 +139,44 @@ function App() {
 
   return (
     <main>
-      {/* <input type="text" onChange={(e) => setInputValue(e.target.value)} />
-      <div>
-        {geoData.results.map((card, index) => {
-          return (
-            <div onClick={() => setInputValue(card.name)} key={index}>
-              {card.name} {card.country}
-            </div>
-          );
-        })}
-      </div> */}
+      {visible ? (
+        <div
+          className="overlay"
+          onClick={() => {
+            setVisible(false);
+          }}
+        >
+          <div className="search">
+            <input
+              type="text"
+              value={inputValue}
+              onClick={(e) => e.stopPropagation()}
+              onChange={(e) => setInputValue(e.target.value)}
+            />
+            <ul className={geoData && geoData?.results ? "locationList" : ""}>
+              {geoData?.results?.map((card, index) => (
+                <li
+                  onClick={() => {
+                    setSearchLocation(card.name);
+                    setInputValue(card.name);
+                    setVisible(false);
+                  }}
+                  key={index}
+                >
+                  {card.name} {card.country}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ) : null}
 
+      <img
+        src="/assets/search.svg"
+        alt="search"
+        className="searhIcon"
+        onClick={() => setVisible(true)}
+      />
       <WeatherStatus
         weatherData={weatherData}
         country={weatherRes.name}
