@@ -19,7 +19,7 @@ function WeeklyForecast({ dailyForecast, getWeatherSvg }: Forecast) {
           return (
             <div className="daily" key={index}>
               <p style={{ fontWeight: "600" }}>{forecast.max.toFixed(0)}°</p>
-              <p style={{ fontWeight: "600", color: "#96643e" }}>
+              <p style={{ fontWeight: "600", color: "rgb(186 186 186)" }}>
                 {forecast.min.toFixed(0)}°
               </p>
               <img
@@ -32,7 +32,7 @@ function WeeklyForecast({ dailyForecast, getWeatherSvg }: Forecast) {
                   ? "Today"
                   : moment(forecast.date).format("ddd")}
               </p>
-              <p style={{ fontWeight: "600", color: "#96643e" }}>
+              <p style={{ fontWeight: "600", color: "rgb(186 186 186)" }}>
                 {moment(forecast.date).format("MM/DD")}
               </p>
             </div>
