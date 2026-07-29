@@ -44,7 +44,7 @@ function App() {
           `&current_weather=true` +
           `&hourly=temperature_2m,weathercode,precipitation_probability,windspeed_10m` +
           `&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_sum` +
-          `&forecast_days=7&timezone=auto`,
+          `&forecast_days=10&timezone=auto`,
       );
       const weatherData: WeatherData = await weatherRes.json();
       setWeatherData(weatherData);

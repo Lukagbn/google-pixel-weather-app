@@ -12,7 +12,7 @@ function WeeklyForecast({ dailyForecast, getWeatherSvg }: Forecast) {
     <section className="weeklyForecast">
       <div className="title">
         <img src="/assets/calendar.svg" alt="calendar" />
-        <h3>7-Day forecast</h3>
+        <h3>10-Day forecast</h3>
       </div>
       <div className="weeklyForecastContainer">
         {dailyForecast.map((forecast, index) => {
