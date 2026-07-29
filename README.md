@@ -1,75 +1,67 @@
-# React + TypeScript + Vite
+# 🌤️ Weather App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive weather forecast application built with React, TypeScript, and Vite. Search for any location worldwide and get current conditions, an hourly outlook, and a 7-day forecast — all powered by the free Open-Meteo API.
 
-Currently, two official plugins are available:
+## 🧰 Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React** + **TypeScript**
+- **Vite**
+- **Sass**
+- **Open-Meteo API** (weather forecast + geocoding)
+- **Moment.js** (date/time formatting)
 
-## React Compiler
+## 🚀 Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open: [http://localhost:5173](http://localhost:5173)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 📁 Project Structure
 
 ```
+public/
+├── assets/
+├── favicon.svg
+└── icons.svg
+
+src/
+├── components/
+│   ├── HourlyForecast/
+│   ├── Precipitation/
+│   ├── WeatherStatus/
+│   ├── WeeklyForecast/
+│   └── WindSpeed/
+├── lib/
+│   ├── interfaces.ts
+│   └── weatherCodes.ts
+├── App.tsx
+├── App.sass
+├── index.css
+└── main.tsx
+```
+
+## ✨ Features
+
+- **Location search** — debounced search-as-you-type against the Open-Meteo geocoding API, with a suggestion dropdown; the displayed location only changes once a suggestion is clicked, defaulting to Tbilisi otherwise
+- **Current conditions** — live temperature, weather condition, and a day/night-aware icon set
+- **Hourly forecast** — rolling next-24-hours view with temperature, condition icon, and precipitation probability per hour
+- **7-day forecast** — daily min/max temperatures and condition icons
+- **Wind** — speed and direction, with a compass arrow rotated to match the live wind direction
+- **Precipitation** — daily precipitation summary
+
+## 🌐 API Reference
+
+Data is fetched from [Open-Meteo](https://open-meteo.com/), a free, no-API-key weather service:
+
+- **Geocoding:** `https://geocoding-api.open-meteo.com/v1/search?name={query}`
+- **Forecast:** `https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current_weather=true&hourly=...&daily=...`
+
+Weather conditions are returned as [WMO weather codes](https://open-meteo.com/en/docs), mapped to human-readable labels and icons in `src/lib/weatherCodes.ts`.
+
+## 📝 Notes
+
+- This project is frontend-only; no backend or authentication required
+- No API key or account needed — Open-Meteo's forecast and geocoding endpoints are free and open
