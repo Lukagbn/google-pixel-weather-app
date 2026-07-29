@@ -1,67 +1,89 @@
 # 🌤️ Weather App
 
-A responsive weather forecast application built with React, TypeScript, and Vite. Search for any location worldwide and get current conditions, an hourly outlook, and a 7-day forecast — all powered by the free Open-Meteo API.
+A clean, minimal weather app inspired by the **Google Pixel Weather app**, built with React, TypeScript, and the [Open-Meteo](https://open-meteo.com/) API.
 
-## 🧰 Tech Stack
+## 🧰 Features
+
+- 🔍 **Location search** with live autocomplete suggestions (debounced, geocoding-powered)
+- 🌡️ **Current conditions** — temperature, weather condition, day/night-aware icons
+- ⏱️ **Hourly forecast** — rolling 24-hour view
+- 📅 **Weekly forecast** — 7-day outlook with daily min/max temperatures
+- 💨 **Wind** — speed and direction, with a rotating compass-style arrow
+- 🌧️ **Precipitation** — daily precipitation summary
+- 📱 Responsive, modal-style search overlay with outside-click-to-close behavior
+
+## 🌐 Tech Stack
 
 - **React** + **TypeScript**
-- **Vite**
-- **Sass**
-- **Open-Meteo API** (weather forecast + geocoding)
-- **Moment.js** (date/time formatting)
+- **Vite** — build tool and dev server
+- **Sass** — styling
+- **Open-Meteo API** — free, no API key required
+  - [Geocoding API](https://open-meteo.com/en/docs/geocoding-api) — resolves place names to coordinates
+  - [Forecast API](https://open-meteo.com/en/docs) — current, hourly, and daily weather data
 
 ## 🚀 Getting Started
 
+### Prerequisites
+
+- Node.js (LTS recommended)
+- npm
+
+### Installation
+
 ```bash
+git clone <your-repo-url>
+cd <project-folder>
 npm install
+```
+
+### Run locally
+
+```bash
 npm run dev
 ```
 
-Open: [http://localhost:5173](http://localhost:5173)
+The app will be available at `http://localhost:5173` (or the port Vite assigns).
+
+### Build for production
+
+```bash
+npm run build
+```
 
 ## 📁 Project Structure
 
 ```
-public/
-├── assets/
-├── favicon.svg
-└── icons.svg
-
 src/
+├── assets/                  # weather icons, arrows, etc.
 ├── components/
-│   ├── HourlyForecast/
-│   ├── Precipitation/
-│   ├── WeatherStatus/
-│   ├── WeeklyForecast/
-│   └── WindSpeed/
+│   ├── WeatherStatus/        # current conditions display
+│   ├── HourlyForecast/       # 24-hour forecast strip
+│   ├── WeeklyForecast/       # 7-day forecast list
+│   ├── WindSpeed/            # wind speed + directional arrow
+│   └── Precipitation/        # precipitation summary
 ├── lib/
-│   ├── interfaces.ts
-│   └── weatherCodes.ts
+│   ├── interfaces.ts         # shared TypeScript types
+│   └── weatherCodes.ts       # WMO weather code → label/icon mapping
 ├── App.tsx
-├── App.sass
-├── index.css
-└── main.tsx
+└── App.sass
 ```
 
-## ✨ Features
+## 📝 How It Works
 
-- **Location search** — debounced search-as-you-type against the Open-Meteo geocoding API, with a suggestion dropdown; the displayed location only changes once a suggestion is clicked, defaulting to Tbilisi otherwise
-- **Current conditions** — live temperature, weather condition, and a day/night-aware icon set
-- **Hourly forecast** — rolling next-24-hours view with temperature, condition icon, and precipitation probability per hour
-- **7-day forecast** — daily min/max temperatures and condition icons
-- **Wind** — speed and direction, with a compass arrow rotated to match the live wind direction
-- **Precipitation** — daily precipitation summary
+1. On load, the app fetches weather for a default location (Tbilisi).
+2. The search icon opens a modal where the user can type a place name.
+3. As the user types, a debounced request hits the Open-Meteo Geocoding API and shows matching suggestions.
+4. Selecting a suggestion triggers a full weather fetch (current, hourly, and daily) for that location's coordinates.
+5. Weather codes returned by the API follow the WMO Weather Interpretation standard and are mapped to human-readable labels and icons.
 
-## 🌐 API Reference
+## 🌐 Data Source
 
-Data is fetched from [Open-Meteo](https://open-meteo.com/), a free, no-API-key weather service:
+All weather and geocoding data is provided free of charge by [Open-Meteo](https://open-meteo.com/), used under their non-commercial terms with attribution as required by their CC BY 4.0 data license.
 
-- **Geocoding:** `https://geocoding-api.open-meteo.com/v1/search?name={query}`
-- **Forecast:** `https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current_weather=true&hourly=...&daily=...`
+## 🙏 Acknowledgements
 
-Weather conditions are returned as [WMO weather codes](https://open-meteo.com/en/docs), mapped to human-readable labels and icons in `src/lib/weatherCodes.ts`.
+Design inspired by the **Google Pixel Weather** app.
 
-## 📝 Notes
+## 📄 License
 
-- This project is frontend-only; no backend or authentication required
-- No API key or account needed — Open-Meteo's forecast and geocoding endpoints are free and open
+MIT
