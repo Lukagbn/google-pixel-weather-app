@@ -1,6 +1,9 @@
 .searhIcon
-    padding: 15px
+    margin: 15px
     margin-left: auto
+    cursor: pointer
+    @media screen 
+        margin: 15px 0px 10px auto
 .overlay
     position: fixed
     top: 0
@@ -15,21 +18,46 @@
         left: 50%
         transform: translate(-50%, -15%)
         input
-            height: 30px
-            width: 200px
+            height: 40px
+            width: 250px
             border-radius: 20px
             outline: none
             border: none
             padding: 15px
             font-size: 18px
+            margin-bottom: 10px
+            @media (min-width: 640px)
+                width: 350px
         .locationList
+            max-width: 350px
             background: white
             border-radius: 20px
-            margin-top: 10px
             color: black
             padding-inline: 15px
             padding-block: 10px
+            min-height: 30px
             max-height: 150px
             overflow-y: auto
+            &::-webkit-scrollbar
+                width: 30px;
+            &::-webkit-scrollbar-thumb
+                min-height: 60px;
+                background-color:  #80cfc8;
+                border-radius: 20px
             li
                 padding-block: 5px
+        .locationListInvisible
+            height: 150px
+            padding-inline: 15px
+            padding-block: 10px
+            
+.windPrecipitationRow
+    display: flex
+    justify-content: space-between
+    margin-inline: 10px
+    margin-top: 15px
+    margin-bottom: 40px
+    @media (min-width:640px)
+        max-width: 550px
+        width: 100%
+        margin-inline: auto
